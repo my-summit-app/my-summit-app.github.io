@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Summit</title>
+<meta name="theme-color" content="#0b2a4a">
+<script>window.applyCol=function(c){var r=document.documentElement.style,P=["--blue","--deep","--onb","--or","--ono","--soft","--line","--bt","--or2"];if(!c||!c.main){P.forEach(function(k){r.removeProperty(k)});var m=document.querySelector('meta[name=theme-color]');if(m)m.content="#0b2a4a";return}
+var on=function(h){h=h.replace("#","");var v=[0,2,4].map(function(i){var x=parseInt(h.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}),L=.2126*v[0]+.7152*v[1]+.0722*v[2];return L>.4?"#0b1b30":"#ffffff"};
+r.setProperty("--blue",c.main);r.setProperty("--deep",c.main);r.setProperty("--onb",on(c.main));r.setProperty("--or",c.acc);r.setProperty("--ono",on(c.acc));
+r.setProperty("--soft","light-dark(color-mix(in srgb,"+c.main+" 7%,#fff),color-mix(in srgb,"+c.main+" 22%,#06101d))");r.setProperty("--line","light-dark(color-mix(in srgb,"+c.main+" 20%,#fff),color-mix(in srgb,"+c.main+" 40%,#06101d))");
+r.setProperty("--bt","light-dark(color-mix(in srgb,"+c.main+" 80%,#000),color-mix(in srgb,"+c.main+" 45%,#fff))");r.setProperty("--or2","light-dark(color-mix(in srgb,"+c.acc+" 80%,#000),color-mix(in srgb,"+c.acc+" 55%,#fff))");
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=c.main};</script>
+<script>try{var t=(JSON.parse(localStorage.getItem("summitf-cfg")||"{}").theme)||"light";if(t!=="auto")document.documentElement.dataset.theme=t;window.applyCol((JSON.parse(localStorage.getItem("summitf-cfg")||"{}")).col)}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Summit">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, upbeat coach, never strict
+   IDEA a mountain trail map and a team's training card: each target is a summit with flags along the way
+   PICTURE the drawn mountain on Today with your position on the trail to the summit; ladders on Run, Abs and Food
+   COLOUR white ground, cobalt kit-blue fields, hot orange for wins; deep night blue in dark
+   TYPE Barlow Condensed (jersey numbers) + Barlow
+   LAYOUT phone first: blue header band, picture, quest list, bottom tab bar; wider screens get two columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06101d);--ink:light-dark(#0b1b30,#eef2f8);--blue:#0b2a4a;--onb:#ffffff;--bt:light-dark(#1d4f8a,#8cbcf0);--deep:#0b2a4a;--rock:light-dark(#1b3d63,#163453);--or:#d9480f;--ono:#ffffff;--or2:light-dark(#c23d08,#ff7a45);--soft:light-dark(#eef3f9,#0e1b2e);--line:light-dark(#d3deeb,#22344d);--mut:light-dark(#4a5a70,#b4bccb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,7vw,48px);font-weight:800}
+h2{font-size:30px;font-weight:700;margin-bottom:10px;text-wrap:balance}
+h3{font-size:22px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+header{background:var(--blue);color:var(--onb);padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:16px}
+header .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hsub{opacity:.92;font-weight:500}
+.lvl{background:#fff;color:var(--deep);border-radius:14px;padding:8px 12px;min-width:150px}
+.lvl b{font-family:"Barlow Condensed";font-size:22px;display:block;line-height:1.1}
+.lvl .bar{height:8px;background:#f1d3c6;border-radius:9px;margin-top:6px;overflow:hidden}
+.lvl .bar i{display:block;height:100%;background:var(--or);border-radius:9px}
+.lvl .note{color:inherit}
+.sync{font-size:13px;opacity:.85;margin-top:6px}
+section.view{display:none;padding-block:18px 28px}
+section.view.on{display:block}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.grid.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.stackgap>*+*{margin-top:18px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px}
+.fig{position:relative;min-height:260px;border-radius:18px;overflow:hidden;background:var(--soft)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Barlow,sans-serif;font-size:14px;paint-order:stroke;stroke-linejoin:round}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 8px}
+.day{border:1px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center;font-size:13px;line-height:1.25;background:var(--bg)}
+.day b{display:block;font-size:15px}
+.day.now{outline:3px solid var(--blue);outline-offset:-1px}
+.day.won{background:var(--blue);color:var(--onb);border-color:var(--blue)}
+.day.saved{background:var(--or);color:var(--ono);border-color:var(--or)}
+.q{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
+.q:last-child{border-bottom:0}
+.q .box{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--blue);display:grid;place-items:center;color:#fff;font-weight:800;background:var(--bg)}
+.q.done .box{background:var(--or);border-color:var(--or)}
+.q.leaving{transition:opacity .35s,transform .35s;opacity:0;transform:translateX(24px)}
+.q.leaving .box{background:var(--or);border-color:var(--or)}
+.qdone{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 4px 2px;color:var(--mut);font-size:14px}
+.qall{padding:18px 4px;text-align:center;font:700 22px "Barlow Condensed";color:var(--or2)}
+.flash{animation:flash 1.6s ease-out}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--or)}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.q.leaving{transition:none}.flash{animation:none}}
+.q.done .qt{text-decoration:line-through;text-decoration-color:var(--or);opacity:.75}
+.q .qt{font-weight:600}
+.q .qs{font-size:14px;color:var(--mut)}
+.q .xp{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+.seg{display:inline-flex;border:2px solid var(--blue);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px;background:transparent;color:var(--bt)}
+.seg button.on{background:var(--blue);color:var(--onb)}
+.tri{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr))}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat .big{font-size:32px;font-weight:800;color:var(--blue);white-space:nowrap}
+.stat small{display:block;color:var(--mut);font-size:14px}
+.meter{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--or);border-radius:9px}
+.meter.b i{background:var(--blue)}
+.msg{background:var(--or);color:var(--ono);border-radius:16px;padding:12px 14px;font-weight:600;margin-top:14px}
+.fastbar{background:var(--deep);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.tg:last-child{border-bottom:0}
+.tg .meter{grid-column:1/-1;margin:2px 0 0}
+.tg small{color:var(--mut);font-size:14px;white-space:nowrap}
+button,.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:var(--onb);cursor:pointer}
+button.ghost{background:transparent;color:var(--bt)}
+button.orng{background:var(--or);border-color:var(--or);color:var(--ono)}
+button.sm{min-height:36px;padding:0 10px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.q:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+button:active{transform:translateY(1px)}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:10px 0}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+input,select,textarea{font:16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:6.5em}
+input[type=date],input[type=time]{width:auto}
+input.wide,textarea{width:100%}
+textarea{padding:10px;min-height:64px;resize:vertical}
+input[type=file]{padding:8px 0;border:0;background:transparent;width:100%}
+.grow{flex:1 1 12em}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.list li:last-child{border-bottom:0}
+.list li span{white-space:nowrap}
+.list li .nm{white-space:normal;flex:1}
+.stages li span{white-space:normal}
+.x{min-height:36px;padding:0 10px;font-size:14px;background:transparent;color:var(--mut);border-color:var(--line)}
+.ladder{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:12px 0;align-items:end}
+.rung{border-radius:8px;background:var(--line);display:flex;align-items:flex-end;justify-content:center;font-size:13px;font-weight:700;padding-bottom:4px;color:var(--mut)}
+.sumchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sumchips button{min-height:44px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sumname{font-weight:700;margin:10px 0 2px}
+.xsum>summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:600}
+@media(max-width:519px){.ladder{gap:2px}.ladder .rung{font-size:11px;letter-spacing:-.02em}}
+.rung.hit{background:var(--blue);color:var(--onb)}
+.rung.next{background:var(--or);color:var(--ono)}
+.lv{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lv .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 20px "Barlow Condensed";background:var(--line);color:var(--mut)}
+.lv.past .n{background:var(--blue);color:var(--onb)}
+.lv.cur .n{background:var(--or);color:var(--ono)}
+.lv.cur{background:color-mix(in srgb,var(--blue) 14%,transparent);border-radius:12px;padding-inline:8px}
+.lv p{font-size:15px;color:var(--mut);margin:2px 0 0}
+.lv.boss .n{background:var(--ink);color:var(--bg)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:8px}
+.bd{border:1.5px dashed var(--line);border-radius:14px;padding:10px;font-size:14px;color:var(--mut)}
+.bd b{display:block;font-family:"Barlow Condensed";font-size:19px;color:var(--mut)}
+.bd.got{border:1.5px solid var(--blue);background:color-mix(in srgb,var(--blue) 16%,var(--bg));color:var(--ink)}
+.bd.got b{color:var(--or2)}
+.ring{display:grid;place-items:center;margin:8px auto;width:min(240px,66vw);aspect-ratio:1;position:relative}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring .big{font-size:clamp(40px,12vw,56px);font-weight:800;text-align:center}
+.ring small{display:block;text-align:center;color:var(--mut);font-family:Barlow;font-size:15px;font-weight:500}
+.stages li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.stages li.on{font-weight:700;color:var(--or2)}
+.stages li.far{opacity:.55}
+.bcbox{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.bchd{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;align-items:baseline}
+.bchd span{font-size:14px;color:var(--mut)}
+.bcbar{position:relative;height:14px;border-radius:9px;background:var(--line);margin:10px 0 2px}
+.bcbar i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.bcbar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.3}
+.bclab{position:relative;height:18px;font-size:12px;color:var(--mut)}
+.bclab span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.bclab span.ok{color:var(--bt);font-weight:700}
+.bcst{margin:6px 0 0;font-size:15px}
+.bccrave{display:inline-block;margin-top:6px;font-weight:700;color:var(--bt)}
+.mrow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.mchip{font-size:13px;padding:4px 10px;border-radius:99px;border:1.5px solid var(--line);color:var(--mut)}
+.mchip.on{background:var(--blue);border-color:var(--blue);color:var(--onb);font-weight:700}
+.q.locked{opacity:.45;cursor:default}
+.q.auto{cursor:default}
+.cele{background:var(--blue);color:var(--onb);border-radius:18px;padding:16px 18px}
+.cele .celet{font:800 34px/1.1 "Barlow Condensed"}
+.cele p{margin:6px 0}
+.cele button.orng{background:var(--deep);color:#fff;border-color:var(--deep)}
+.q.cur .qt{color:var(--bt)}
+.abses{padding:10px 4px;border-bottom:1px solid var(--line)}
+.abses .qt{font-weight:600}.abses .qs{font-size:14px;color:var(--mut)}
+.abses .form{margin-top:8px}
+.q.sm{min-height:44px;padding:6px 2px}
+.q.sm .box{width:24px;height:24px;border-radius:7px}
+.balgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.balcol h4{margin:0 0 2px;font-size:15px}
+.tip{font-size:15px}
+.tip li{margin-bottom:6px}
+ol.tip,ul.tip{padding-left:20px;margin:6px 0}
+.note{font-size:13px;color:var(--mut)}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(9em,1fr));gap:8px;margin:10px 0}
+.fd{display:grid;text-align:left;gap:2px;padding:8px 10px;min-height:60px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;font-weight:600;line-height:1.2}
+.fd small{color:var(--mut);font-weight:500;font-size:13px}
+.fd.treat{border-color:var(--blue);border-width:2px}
+.fd:hover{border-color:var(--blue)}
+.big2{font:800 clamp(40px,11vw,60px)/1 "Barlow Condensed";color:var(--blue);white-space:nowrap}
+.slot{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;padding:5px 0;font-size:15px}
+.slot .meter{margin:0}
+.slot span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.est{background:var(--bg);border:1.5px solid var(--blue);border-radius:14px;padding:12px;margin-top:10px}
+.qe{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qe .row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dchip{min-height:36px;min-width:42px;padding:0 6px;font-size:14px;background:transparent;color:var(--mut);border:1.5px solid var(--line)}
+.dchip.on{background:var(--blue);color:var(--onb);border-color:var(--blue)}
+.hide{display:none!important}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav a{display:grid;place-items:center;gap:2px;min-height:62px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:600}
+nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--bt)}@media (max-width:379px){nav a{font-size:11px}}
+body.noroller :is(#abcele,#abtrackcard,.abtuck,#abhow,#levelscard,#plankcard,#balcard,#formcard,#shcard,#placecard,#fixabcard,#abverdict,#abguide){display:none!important}
+.gear{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff}
+.gear svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scanwrap{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3;margin-top:10px}
+.scanwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.scanline{position:absolute;left:10%;right:10%;top:50%;height:3px;background:var(--or);box-shadow:0 0 12px var(--or);border-radius:3px}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.plate{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:6px;align-content:start}
+.plate.act{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.plate .ph{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.plate .ph b{font:800 24px "Barlow Condensed";color:var(--blue)}
+.plate .ph span{font-weight:700;white-space:nowrap;font-size:14px}
+.plate .pi{display:flex;justify-content:space-between;gap:4px;align-items:center;font-size:14px;line-height:1.2}
+.plate .pi .x{min-height:30px;padding:0 8px}
+.plate>button.sm{width:100%}
+.cmpt{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.cmpt th,.cmpt td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.cmpt th{font:800 20px "Barlow Condensed";color:var(--blue)}
+.cmpt td:first-child{text-align:left;color:var(--mut);font-size:14px}
+.cmpt td.best{color:var(--or2);font-weight:700}
+.lw{cursor:default}
+.tkey{display:inline-block;width:14px;height:14px;border:2px solid var(--blue);border-radius:4px;vertical-align:-2px}
+.plab{font-weight:700;color:var(--bt);font-size:14px;line-height:1.2}
+.plate>button.ghost{border-style:dashed}
+.cmpadd{margin-top:12px;background:var(--bg);border:1.5px solid var(--blue);border-radius:14px;padding:12px}
+.cmpadd summary{cursor:pointer;margin-top:6px}
+.bkweek{display:flex;gap:4px;margin:10px 0 4px}.bkweek span{flex:1;text-align:center;font-size:12px;padding:4px 0;border-radius:8px;border:1.5px solid var(--line);color:var(--mut)}.bkweek span.on{background:var(--blue);border-color:var(--blue);color:var(--onb);font-weight:700}.bkweek span.now{outline:2px solid var(--bt);outline-offset:-1px}
+.pcode{font:800 52px/1 "Barlow Condensed";letter-spacing:.12em;color:var(--bt);margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.card.fold>.fhd{cursor:pointer;position:relative;padding-right:34px;-webkit-tap-highlight-color:transparent}
+.card.fold>.fhd::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border-right:3px solid var(--mut);border-bottom:3px solid var(--mut);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.card.folded>.fhd::after{transform:translateY(-50%) rotate(-45deg)}
+.card.folded>:not(.fhd){display:none}
+.card.folded{padding-block:12px}
+.card.folded>.fhd,.card.folded>.fhd :is(h2,h3){margin-bottom:0}
+.fhd :is(h2,h3):focus-visible,.fhd:is(h2,h3):focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.card.fold>.fhd::after{transition:none}}
+.card.sub{background:var(--bg);padding:12px;margin-top:12px}
+.card.sub.folded{padding-block:10px}
+.bkhow{margin:0 0 6px 46px;font-size:15px}
+.bkhow summary{cursor:pointer;font-weight:700;color:var(--bt);min-height:36px;display:flex;align-items:center;gap:6px}
+.bkhow[open] summary{margin-bottom:6px}
+.bkhow ol{padding-left:20px;margin:6px 0}
+.bkhow ol li{margin-bottom:4px}
+.bkhow p{margin:6px 0}
+.bkpic{display:block;width:100%;max-width:260px;height:auto;margin:6px 0;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.bkpic *{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bkpic .wall{fill:var(--line);stroke:none}.bkpic .floor{stroke:var(--mut);stroke-width:2}
+.bkpic .hl{stroke:var(--blue);stroke-width:4}.bkpic .hd{fill:var(--bg)}.bkpic .dash{stroke-dasharray:5 5;stroke:var(--mut);stroke-width:2}
+.bkpic .hlf{fill:var(--blue);stroke:none;opacity:.35}
+.bkpic text{fill:var(--mut);stroke:none;font-size:11px;font-weight:600}
+.tmrb{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;font-size:14px;background:transparent;color:var(--bt);border:2px solid var(--blue);border-radius:10px}
+.tmrb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.tmhead{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);border:0;padding:0;min-height:0}
+.tmhead svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tmr{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+#tmr .tmtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#tmr .tmtop h2{margin:0;font-size:26px}
+#tmr .tmmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:12px 0}
+#tmr .tmph{font:800 clamp(30px,9vw,44px)/1.05 "Barlow Condensed";color:var(--bt)}
+#tmr.rest .tmph{color:var(--mut)}
+#tmr .tmbig{font:800 clamp(96px,30vw,170px)/1 "Barlow Condensed";font-variant-numeric:tabular-nums}
+#tmr .tmnote{max-width:30em;font-size:17px;margin:0}
+#tmr .tmstep{font-size:15px;color:var(--mut)}
+#tmr .tmnext{font-size:15px;color:var(--mut)}
+#tmr .tmbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#tmr .tmbtns button{min-height:56px;font-size:19px;padding:0 24px}
+#tmr .tmmic{font-size:14px;color:var(--mut);text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+#tmr .tmmic.on b{color:var(--bt)}
+#tmr .tmheard{flex-basis:100%;font-size:13px}
+#tmr .tmmic.err{color:var(--ink)}
+#tmr .tmset{display:grid;gap:10px;max-width:22em;margin:0 auto;text-align:left}
+#tmr .tmset .row2{display:flex;gap:6px;flex-wrap:wrap}
+#tmr .meter{width:min(420px,100%)}
+.banner{position:sticky;top:0;z-index:30;background:var(--or);color:var(--ono);padding:10px 16px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.banner button{min-height:36px;padding:0 12px;font-size:14px;background:var(--blue);color:var(--onb)}
+.chlog h4{margin:12px 0 2px;font:700 16px Barlow}.chlog h4 span{color:var(--mut);font-weight:500;font-size:13px;margin-left:6px}.chlog ul{margin:2px 0;padding-left:20px}
+.fdtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dnav{display:flex;gap:6px;flex-shrink:0}.dnav button{min-width:44px;font-size:20px}
+.wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0 2px}
+.wk7 button{display:grid;gap:3px;justify-items:center;padding:6px 2px;min-height:0;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;font-size:12px;font-weight:600}
+.wk7 button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.wk7 .bar{width:10px;height:44px;background:var(--line);border-radius:5px;display:flex;align-items:flex-end;overflow:hidden}
+.wk7 .bar i{display:block;width:100%;background:var(--blue);border-radius:5px}
+.wk7 .bar i.over{background:var(--or)}
+.wk7 small{color:var(--mut);font-weight:500;font-size:11px;font-variant-numeric:tabular-nums}
+.reclist{display:grid;gap:8px;margin-top:10px}
+.rec{display:grid;gap:3px;text-align:left;padding:10px 12px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;font-weight:700;line-height:1.25}
+.rec.open{border-color:var(--blue)}
+.rec small{color:var(--mut);font-weight:500;font-size:13px}
+.rec .save{color:var(--or2);font-weight:700}
+.recbody{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:-4px}
+.recbody ul,.recbody ol{margin:6px 0 10px;padding-left:20px}.recbody li{margin:3px 0}
+@media(max-width:600px){.plates{grid-template-columns:minmax(0,1fr)}.cmpt{font-size:13px}.cmpt th,.cmpt td{padding:6px 3px}}
+.pop{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) scale(.9);background:var(--or);color:var(--ono);font:800 20px "Barlow Condensed";padding:10px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:10;white-space:nowrap}
+.pop.show{opacity:1;transform:translateX(-50%) scale(1)}
+@media(prefers-reduced-motion:reduce){.pop{transition:none}}
+/* 1.3.4 Abs: day verdict, week strip, move-up tracks, day log */
+.abv{border-radius:18px;padding:14px 16px;display:flex;gap:14px;align-items:center}
+.abv.todo{background:var(--soft);border:1px solid var(--line)}
+.abv.done{background:color-mix(in srgb,#1f8a4c 16%,var(--bg));border:1px solid color-mix(in srgb,#1f8a4c 40%,transparent)}
+.abv .lab,.trk .lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.abvbig{font:800 28px/1.05 "Barlow Condensed";margin:2px 0}
+.abring{--p:0%;flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--or2) var(--p),var(--line) 0)}
+.abring i{font:800 21px "Barlow Condensed";font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+.abv.done .abring{background:#1f8a4c}.abv.done .abring i{background:#1f8a4c;color:#fff;font-size:28px}
+.abwh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.abwh h2{margin-bottom:0}
+.wkstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.wkd{min-height:0;min-width:0;padding:6px 0 7px;border-radius:10px;border:1.5px solid transparent;background:var(--soft);color:var(--mut);font:700 12px Barlow;display:block;text-align:center;cursor:pointer}
+.wkd b{display:block;font-size:19px;line-height:1.1;margin-top:2px}
+.wkd.ok{background:color-mix(in srgb,#1f8a4c 18%,var(--bg));color:light-dark(#1f7a44,#6fd39b)}
+.wkd.miss{background:color-mix(in srgb,#c0392b 14%,var(--bg));color:light-dark(#b42318,#ff8a80)}
+.wkd.now{background:var(--bg);border-color:var(--or);color:var(--ink)}
+.wkd.pre,.wkd.fut{opacity:.55;cursor:default}
+.wkd.sel{box-shadow:0 0 0 2px var(--ink)}
+.trk{padding:12px 0;border-top:1px solid var(--line)}
+.trk:first-child{border-top:0;padding-top:4px}
+.trkh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.trkh h3{margin:2px 0 0}
+.trkn{font:800 30px/1 "Barlow Condensed"}
+.tdots{display:flex;gap:6px;margin:8px 0}
+.tdots span{width:22px;height:22px;border-radius:50%;background:var(--soft);border:2px solid var(--line)}
+.tdots span.f{background:#1f8a4c;border-color:#1f8a4c}
+.trklast{display:block;margin-top:2px}
+.abday{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.abday:first-child{border-top:0}
+#abweek .abday{border-top:1px solid var(--line);margin-top:10px}
+.abwhen{flex:none;width:92px;font-weight:700}
+.aby{color:var(--ink)}.abn{color:var(--mut)}
+.tag{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-left:4px;white-space:nowrap;background:var(--soft);color:var(--mut)}
+.tag.ok{background:color-mix(in srgb,#1f8a4c 18%,var(--bg));color:light-dark(#1f7a44,#6fd39b)}
+.tag.no{background:color-mix(in srgb,#c0392b 14%,var(--bg));color:light-dark(#b42318,#ff8a80)}
+.q.nogood .box{border-color:var(--mut);color:var(--mut)}
+.abtuck{margin:0 2px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sw{width:46px;height:46px;min-height:0;padding:0;border-radius:12px;border:2px solid var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
+.sw i{position:absolute;right:5px;bottom:5px;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+input[type=color]{width:64px;height:40px;padding:2px;border-radius:10px}
+.hver{font:500 12px Barlow,system-ui,sans-serif;opacity:.6;letter-spacing:0;vertical-align:middle}
+.abfocus{margin:6px 0 10px;padding:8px 12px;border-left:4px solid var(--or);background:var(--soft);font-size:15px}
+.abfocus b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#abtoday .abv{margin-bottom:8px}
+.abguide{display:flex;flex-direction:column;gap:4px;margin:4px 0 8px}
+.abguide button{width:100%;min-height:52px;font-size:17px}
+.wkrow{display:grid;grid-template-columns:48px minmax(0,1fr) 26px;gap:8px;align-items:start;padding:9px 4px;border-top:1px solid var(--line);font-size:14.5px}
+.wkrow:first-child{border-top:0}
+.wkrow.now{background:var(--soft);border-radius:10px;border-top-color:transparent}
+.wkrow.now+.wkrow{border-top-color:transparent}
+.wkrow .wkdn{font-weight:700}
+.wkrow .wkst{font-weight:800;font-size:18px;line-height:1;text-align:center}
+.wkrow .wkst.ok{color:light-dark(#1f7a44,#6fd39b)}.wkrow .wkst.no{color:light-dark(#b42318,#ff8a80)}
+.wkrow.fut .wkjobs{color:var(--mut)}
+.wkpt{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.ptrow{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px 62px 34px;gap:6px;align-items:end;margin-top:6px}
+.ptrow input{width:100%;min-width:0}
+.ptrow label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:2px;min-width:0}
+.ptrow .x{min-height:40px;padding:0;align-self:end}
+.ptlist{margin:6px 0 0;padding-left:18px;font-size:15px}
+@media (max-width:360px){.ptrow{grid-template-columns:minmax(0,1fr) 44px 44px 54px 30px;gap:4px}}
+.trks{margin-top:12px}.trk{padding:8px 0;border-top:1px solid var(--line)}.trkh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.trkr{display:grid;grid-template-columns:44px 1fr 44px;gap:10px;align-items:center;margin-top:6px}.trkr button{min-height:40px;padding:0;font-size:20px}
+.fbimg{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line)}
+.bidea{border:1px dashed var(--or);border-radius:14px;padding:10px 12px;justify-self:start;max-width:88%}
+body.noplan #v-today>:not(.npc),body.noplan #v-food>:not(.npc),body.noplan #v-weight>:not(.npc),body.noplan #v-run>:not(.npc),body.noplan #v-abs>:not(.npc),body.noplan #v-fast>:not(.npc),body.noplan .lvl{display:none!important}body:not(.noplan) .npc{display:none}body.nofast .needfast,body.nowin .needwin{display:none!important}
+.setupbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px;padding:12px 14px;border-radius:14px;border:2px solid var(--or);background:var(--soft)}.setupbar[hidden]{display:none}.setupbar p{margin:0;flex:1 1 200px;font-size:15px}.setupbar a{flex:none;display:inline-grid;place-items:center;text-decoration:none}
+.bmode{display:flex;gap:8px;flex-wrap:wrap}.bmode button.on{background:var(--blue);color:var(--onb);border-color:var(--blue)}
+.bmsgs{display:grid;gap:10px;max-height:60vh;overflow-y:auto;padding:2px}
+.bm{max-width:88%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;line-height:1.4;font-size:15px;overflow-wrap:anywhere}
+.bm.c{background:var(--bg,#fff);border:1px solid var(--line);justify-self:start}.bm.u{background:var(--blue);color:var(--onb);justify-self:end}
+.bm.t{font-style:italic;color:var(--mut)}
+.bsend{display:flex;gap:8px;margin-top:10px;align-items:flex-end}.bsend textarea{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg,#fff);color:inherit;resize:vertical}
+.bf{display:grid;gap:10px}.bf fieldset{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;min-width:0}.bf legend{font-weight:700;padding:0 4px}
+.bf .row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.bf label{display:grid;gap:4px;font-size:14px}.bf input,.bf select{font-size:16px;max-width:100%}
+.bdays{display:flex;flex-wrap:wrap;gap:6px}.bdays label{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}
+.bplan ul{padding-left:18px;margin:6px 0}.bplan li{margin:4px 0}.bwarn{color:var(--or2);font-weight:700}
+.gwel h2{margin-top:0}.gsteps{display:grid;gap:12px;margin-top:12px}
+.gstep summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;font-weight:700;font-size:17px}
+.gstep summary::-webkit-details-marker{display:none}
+.gnum{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:var(--onb);font-size:16px}
+.gtt{flex:1}.gok{flex:none;color:var(--or2);font-size:14px}
+.gstep.done .gnum{background:var(--or);color:var(--ono)}
+.gol li{margin:8px 0}.gol a{color:var(--bt);word-break:break-word}
+.gphone{display:grid;gap:4px;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.gphone b{font-size:15px}
+.xrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.xrow input{width:20px;height:20px;accent-color:var(--or)}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap row">
+  <div>
+   <h1>Summit <span class="hver" id="hver"></span></h1>
+   <div class="hsub" id="hsub">Loading your day…</div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:flex-end">
+  <a href="#feedback" class="tmhead" aria-label="Report a problem or idea"><svg viewBox="0 0 24 24"><path d="M9 9V8a3 3 0 0 1 6 0v1"/><rect x="7" y="9" width="10" height="11" rx="5"/><path d="M12 12v8M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2"/></svg></a>
+  <button type="button" class="tmhead" data-tmr="free" aria-label="Timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2h5M19 5l1.5 1.5"/></svg></button>
+  <a href="#settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+  <div class="lvl"><span class="note">Level</span><b id="lvname">1 · Warming up</b><div class="bar"><i id="lvbar" style="width:0"></i></div><div class="note" id="lvxp"></div></div>
+  </div>
+ </div>
+ <div class="wrap sync" id="sync">Saved on this device</div>
+</header>
+
+<div id="banner" class="banner hide" role="status"></div>
+<main class="wrap">
+ <div id="setupbar" class="setupbar" role="status" hidden></div>
+ <!-- TODAY -->
+ <section class="view" id="v-today">
+  <div class="grid two">
+   <div>
+    <div class="fig" id="mtn" style="min-height:280px" role="img" aria-label="Mountain trail to your summit, with your position marked"></div>
+    <div class="sumchips hide" id="sumchips" role="group" aria-label="Choose which summit the mountain shows"></div>
+    <div class="card hide" id="sumsteps" style="margin-top:8px"><h3>Steps to the summit</h3><div id="sumsteplist"></div></div>
+    <div class="week" id="week"></div>
+    <div class="form" style="margin-top:0"><button class="ghost sm" id="saver">Use streak saver</button><span class="note" id="savernote"></span></div>
+    <div class="card" style="margin-top:8px">
+     <h3>Next targets</h3>
+     <div id="targets"></div>
+    </div>
+    <div class="card" id="bday" style="margin-top:18px"></div>
+    <div class="card" id="lw-today" style="margin-top:18px"></div>
+   </div>
+   <div class="card">
+    <div id="fastbar"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+     <h2 id="qhead" style="margin:0">Today's quests</h2>
+     <div class="seg" role="group" aria-label="Which day"><button id="dToday" class="on">Today</button><button id="dYest">Yesterday</button></div>
+    </div>
+    <div id="quests"></div>
+    <div id="trackers" class="trks"></div>
+    <form class="form" id="stform"><label class="grow">Steps so far<input type="number" id="steps" min="0" max="60000" step="100" inputmode="numeric" class="wide"></label><button type="submit">Save steps +5</button></form>
+    <div class="msg" id="msg"></div>
+    <div class="form"><button class="ghost sm" id="qeditBtn">Edit my quests</button></div>
+    <div id="qedit" class="hide"></div>
+   </div>
+  </div>
+  <div class="card" id="summitcard" style="margin-top:22px">
+   <h2>Your big summits</h2>
+   <div class="tri" id="tri"></div>
+  </div>
+  <div class="card" id="trophycard" style="margin-top:18px">
+   <h2 id="trophyh">Trophies</h2>
+   <div class="badges" id="badges"></div>
+  </div>
+ </section>
+
+ <!-- FOOD -->
+ <section class="view" id="v-food">
+  <div class="grid two">
+   <div class="stackgap">
+    <div class="card">
+     <div class="fdtop"><h2 id="fdhead">Food today</h2><div class="dnav"><button class="ghost sm" id="fdprev" aria-label="Previous day">‹</button><button class="ghost sm" id="fdnext" aria-label="Next day">›</button></div></div>
+     <div class="wk7" id="fd7" role="group" aria-label="Last 7 days"></div>
+     <p class="note" id="fd7note"></p>
+     <div style="display:flex;gap:24px;flex-wrap:wrap">
+      <div><div class="big2" id="kcal">0</div><span class="note" id="kcalnote"></span><div class="meter"><i id="kbar"></i></div></div>
+      <div><div class="big2" id="prot">0 g</div><span class="note" id="protnote"></span><div class="meter b"><i id="pbar"></i></div></div>
+     </div>
+     <p class="note" style="margin-top:6px">Your day runs until 5am, so a 1am snack counts towards the day you were awake for.</p>
+     <div class="card sub" id="tapcard">
+      <h3>Tap to log</h3>
+      <p class="note" style="margin:0"><span class="tkey"></span> Orange border = a treat. Fine now and then; the Weak spots card counts them.</p>
+      <div class="foods" id="foods"></div>
+     </div>
+     <ul class="list" id="flog"></ul>
+    </div>
+    <div class="card" id="cmpcard">
+     <h3>Compare meals</h3>
+     <p class="tip">Choosing between meals? Put up to three whole meals side by side: any menu, your favourites, or a fakeaway recipe. Pick an example, or tap <b>Build your own</b> and use <b>+ Add food</b> on each meal.</p>
+     <div class="row2" id="cmppre" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+     <div class="plates" id="cmpplates"></div>
+     <div class="cmpadd hide" id="cmpadd">
+      <div class="form" style="margin:0;justify-content:space-between;align-items:center"><h3 id="cmpaddh" style="margin:0">Adding to A</h3><button class="ghost sm" id="cmpclose" type="button">Done</button></div>
+      <label style="margin-top:8px">Name this meal (optional)<input id="cmplab" class="wide" maxlength="24" placeholder="e.g. Chinese, Nando's, Fakeaway"></label>
+      <input id="cmpq" class="wide" type="search" placeholder="Search: a dish, a chain, or fakeaway" aria-label="Search foods to add" style="margin-top:10px">
+      <div class="foods" id="cmphits"></div>
+      <details class="tip" id="cmpownbox"><summary><b>Not on the list? Add it yourself</b></summary>
+       <form class="form" id="cmpown">
+        <label class="grow">Name<input id="cown_n" class="wide" maxlength="40"></label>
+        <label>kcal<input id="cown_k" type="number" min="0" max="4000" inputmode="numeric"></label>
+        <label>Protein g<input id="cown_p" type="number" min="0" max="250" inputmode="numeric"></label>
+        <label style="flex-direction:row;align-items:center;gap:6px;display:flex"><input type="checkbox" id="cown_fav"> Save as a favourite</label>
+        <button type="submit">Add</button>
+       </form>
+       <p class="note">Don't know the numbers? Ask Claude further down this tab, save it as a favourite, and it shows up in this search.</p>
+      </details>
+     </div>
+     <div class="scroll"><table class="cmpt" id="cmptable"></table></div>
+     <div class="msg hide" id="cmpverdict"></div>
+    </div>
+    <div class="card" id="reccard">
+     <h3>Fakeaway: same food, lighter</h3>
+     <p class="tip">Home versions of popular takeaways: the same kind of food with far fewer calories and more protein. Tap one to see the recipe.</p>
+     <div id="reccats" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+     <div class="reclist" id="reclist"></div>
+     <h3 style="margin-top:16px">Craving something else?</h3>
+     <p class="tip">Tell Claude what you fancy and it writes a lighter version. Keep the ones you like.</p>
+     <form class="form" id="recform"><input id="recq" class="wide grow" placeholder="e.g. doner kebab, katsu curry, chicken bake" maxlength="120" aria-label="What are you craving?"><button type="submit" id="recgo">Ask Claude</button></form>
+     <p class="note" id="recmsg"></p>
+     <div id="recai"></div>
+    </div>
+    <div class="card" id="bccard">
+     <h3>Scan a barcode</h3>
+     <p class="tip">For anything in a packet: bars, yoghurts, ready meals. Looks it up in Open Food Facts, a free food database with good UK coverage.</p>
+     <div class="form"><button id="scango">Open camera</button></div>
+     <div id="scanbox" class="hide">
+      <div class="scanwrap"><video id="scanvid" playsinline muted></video><div class="scanline"></div></div>
+      <div class="form"><span class="note grow" id="scanmsg"></span><button class="ghost sm" id="scanstop" type="button">Close</button></div>
+     </div>
+     <form class="form" id="codeform"><label class="grow">Or type the number under the barcode<input id="codein" class="wide" inputmode="numeric" pattern="[0-9]*" maxlength="14"></label><button type="submit" class="ghost">Look up</button></form>
+     <div id="prodres"></div>
+    </div>
+    <div id="menucard" class="card">
+     <h3>Takeaways and chains</h3>
+     <p class="tip">Popular UK chains and takeaways with approximate figures. Tap an item to log it.</p>
+     <input id="msearch" class="wide" type="search" placeholder="Search, e.g. burger, naan, pizza" aria-label="Search menus">
+     <div class="row2" id="mchains" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"></div>
+     <div class="foods" id="mlist"></div>
+     <p class="note">Rounded from the chains' published UK figures and typical takeaway portions. Check the chain's app for exact numbers.</p>
+    </div>
+    <div class="card" id="askcard">
+     <h3>Anything else? Ask Claude</h3>
+     <p class="tip">Restaurant meals, a night out, or a label photo when a barcode isn't found. Type what you had, add a photo, or both.</p>
+     <textarea id="askt" placeholder="e.g. Chinese: chicken chow mein and half a portion of egg fried rice"></textarea>
+     <label style="margin-top:8px">Photo (optional)<input type="file" id="askf" accept="image/*"></label>
+     <div class="form"><button id="askgo">Estimate</button><span class="note" id="askmsg"></span></div>
+     <div id="askres"></div>
+    </div>
+   </div>
+   <div class="stackgap">
+    <div class="card" id="lw-food"></div>
+    <div class="card">
+     <h3>Weak spots this week</h3>
+     <p class="tip" id="wkline">Log food for a few days and this shows where the calories land.</p>
+     <div id="slots"></div>
+     <ul class="list tip" id="wkstats" style="margin-top:8px"></ul>
+    </div>
+    <div class="card">
+     <h3>Add your own favourite</h3>
+     <p class="tip">For things you eat often: copy kcal and protein from the pack once, then it's one tap forever.</p>
+     <form class="form" id="favform">
+      <label class="grow">Name<input id="fvn" class="wide" maxlength="40"></label>
+      <label>kcal<input type="number" id="fvk" min="0" max="3000" inputmode="numeric"></label>
+      <label>Protein g<input type="number" id="fvp" min="0" max="200" inputmode="numeric"></label>
+      <label>Type<select id="fvt"><option value="meal">Meal</option><option value="snack">Snack</option><option value="treat">Treat</option><option value="take">Takeaway</option></select></label>
+      <button type="submit">Add</button>
+     </form>
+    </div>
+    <div class="card tip" id="worthcard">
+     <h3>Worth knowing</h3>
+     <ul class="tip"><li>Takeaway portions are bigger than they look: a whole large pizza can be close to a full day's food. Sharing it, or saving half for tomorrow, is the easy win.</li><li>Chips and sides are where takeaway calories hide: going up a size can add 100–200 kcal.</li><li>Plenty of snack bars that look healthy have only a few grams of protein. Check the label before you count it as a protein snack.</li><li>Evening snacking is a common weak spot. Having a lighter snack ready helps more than willpower.</li></ul>
+     <p class="note">Figures are approximate, from UK retailer and takeaway listings. Check the pack for exact numbers.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- WEIGHT -->
+ <section class="view" id="v-weight">
+  <div class="grid two">
+   <div>
+    <h2 id="whead">Weight</h2>
+    <div class="fig" id="wchart" style="min-height:300px" role="img" aria-label="Weight over time with weekly averages and your goal line"></div>
+    <p class="note" style="margin-top:6px">Dots: each weigh-in. Blue line: the weekly average, which smooths out water swings. Orange line: your goal.</p>
+    <div class="card" id="flagcard" style="margin-top:14px">
+     <h3>Flags on the way up</h3>
+     <ul class="list" id="flags"></ul>
+    </div>
+   </div>
+   <div class="stackgap">
+    <div class="card" id="lw-weight"></div>
+    <div class="card">
+     <h3>Log a weigh-in</h3>
+     <p class="tip" id="weighnote"> Weigh other days too if you like; the weekly average uses them all.</p>
+     <form class="form" id="wform">
+      <label>Date<input type="date" id="wdate"></label>
+      <label>Stone<input type="number" id="wst" min="3" max="60" step="1" inputmode="numeric"></label>
+      <label>Pounds<input type="number" id="wlb" min="0" max="13.5" step="0.5" inputmode="decimal"></label>
+      <label class="hide">kg<input type="number" id="wone" min="20" max="900" step="0.1" inputmode="decimal"></label>
+      <button type="submit">Save +10</button>
+     </form>
+     <ul class="list" id="wlist"></ul>
+     <p class="note" id="startnote" style="margin-top:8px"></p>
+     <form class="form hide" id="startform">
+      <label>Start stone<input type="number" id="sst" min="3" max="60" inputmode="numeric"></label>
+      <label>Pounds<input type="number" id="slb" min="0" max="13.5" step="0.5" inputmode="decimal"></label>
+      <label class="hide">Start kg<input type="number" id="sone" min="20" max="900" step="0.1" inputmode="decimal"></label>
+      <label>Date<input type="date" id="sdate"></label>
+      <button type="submit">Set start</button>
+     </form>
+    </div>
+    <div class="card" id="waistcard">
+     <h3>Waist: the belly-fat number</h3>
+     <p class="tip"><b>How to measure (2 minutes):</b></p>
+     <ol class="tip">
+      <li>On your weigh-in day, in the morning, before you eat or drink, after the loo.</li>
+      <li>Stand straight in front of a mirror, feet together, belly bare.</li>
+      <li>Wrap the tape round at belly-button height. Check in the mirror that it's level all the way round, not dipping at the back.</li>
+      <li>Breathe out normally and relax. No sucking in, no pushing out.</li>
+      <li>Snug on the skin but not pressing in. Read it at the end of the out-breath.</li>
+      <li>Do it twice. If the two are different, use the average, to the nearest ¼ inch.</li>
+     </ol>
+     <p class="tip">Do it each week with the weigh-in. The healthy mark is under half your height.</p>
+     <form class="form" id="xform">
+      <label>Date<input type="date" id="xdate"></label>
+      <label>Inches<input type="number" id="xin" min="20" max="60" step="0.25" inputmode="decimal"></label>
+      <button type="submit">Save +10</button>
+     </form>
+     <div id="waist"></div>
+    </div>
+    <div class="card">
+     <h3>The numbers (about)</h3>
+     <ul class="list tip" id="numlist"></ul>
+     <p class="note" style="margin-top:8px" id="numnote"></p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- RUN -->
+ <section class="view" id="v-run">
+  <div class="grid two">
+   <div class="card">
+    <h2 id="rhead">Next run</h2>
+    <div class="big2" id="rnext" style="font-size:clamp(56px,16vw,88px)"></div>
+    <p id="rsub" style="margin-top:6px"></p>
+    <div class="ladder" id="ladder" aria-label="Run ladder"></div>
+    <form class="form" id="rform">
+     <label>Date<input type="date" id="rdate"></label>
+     <label>Km<input type="number" id="rkm" min="0.5" max="30" step="0.1" inputmode="decimal"></label>
+     <label>Minutes<input type="number" id="rmin" min="5" max="240" step="0.5" inputmode="decimal"></label>
+     <button type="submit">Log run +20</button>
+    </form>
+    <ul class="list" id="rlist"></ul>
+   </div>
+   <div class="stackgap">
+    <div class="card" id="lw-run"></div>
+    <div class="card">
+     <h3>After your run goal: what's next</h3>
+     <p class="tip">Once you reach your run goal, these keep it interesting. Tick them off as you go.</p>
+     <div id="rgoals"></div>
+    </div>
+    <div class="card">
+     <h3>Your week</h3>
+     <ul class="list tip" id="weekplan"></ul>
+    </div>
+    <div class="card tip" id="backcard">
+     <h3>Back care: 2-minute posture reset</h3>
+     <p class="tip">A quick reset for long days of sitting or standing. Tap <b>How to do it</b> under any exercise for the steps and a picture. Tick each one off today; all four ticks the posture quest on Today for you.</p>
+     <div class="form" style="margin-top:0"><button class="orng" type="button" data-tmr="bkall">Do all four with the timer</button></div>
+     <div id="backlist"></div>
+     <div class="bkweek" id="backweek"></div>
+     <p class="note" id="backstreak"></p>
+     <p>On your feet for a long time? Shift your weight foot to foot and squeeze your glutes every few minutes. Sitting for a long time? Stand up and move every half hour.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ABS -->
+ <section class="view" id="v-abs">
+  <div class="grid two">
+   <div class="stackgap">
+    <div id="abcele"></div>
+    <div class="card" id="abtrackcard"><h2>My levels</h2><p class="note" style="margin-top:0">Good days this week (Mon to Sun). Hit the number by Sunday and you move up on Monday.</p><div id="abtracks"></div></div>
+    <div class="card" id="abtoday"><div class="abwh"><h2 id="abtodayh">Today</h2><span id="abtodaytag"></span></div><p class="abfocus" id="abfocus"></p><div id="abverdict"></div><div id="abguide"></div><div id="abticks"></div><div id="abpt"></div></div>
+    <div class="card" id="abweekcard"><div class="abwh"><h2>This week</h2><span class="note" id="abwkr"></span></div><div id="abweek"></div></div>
+   </div>
+   <div class="stackgap">
+    <p class="note abtuck">Tucked away: tap a heading to open it.</p>
+    <div class="card" id="abhow">
+     <h3>How to do today's roller</h3>
+     <div id="abhowb"></div>
+     <h3 style="margin-top:12px">Count your reps (optional)</h3><p class="note">For the "one more rep than last time" win.</p>
+     <form class="form" id="aform">
+      <label>Sets<input type="number" id="asets" min="1" max="3" value="3" inputmode="numeric"></label>
+      <label>Reps per set<input type="number" id="areps" min="1" max="30" inputmode="numeric"></label>
+      <button type="submit">Save +15</button>
+     </form>
+     <p class="note" id="acap"></p>
+     <ul class="list" id="alist"></ul>
+    </div>
+    <div class="card" id="levelscard"><h3>The 10 roller levels</h3><div id="levels"></div></div>
+    <div class="card" id="plankcard"><h3>Plank: how it moves up</h3><div id="plankbody"></div></div>
+    <div class="card" id="balcard"><h3>One-leg balance: the stages</h3><div id="balbody"></div></div>
+    <div class="card tip" id="formcard">
+     <h3>Form rules that protect your back</h3>
+     <ul class="tip"><li>Tuck your tailbone under and squeeze your glutes before you roll. If your lower back sags, the rep is over.</li><li>Roll only as far as you can come back from.</li><li>Breathe out on the way back in.</li><li>Roller on your move days only. Keep each session to 3 slow sets; if your core is wrecked after a hard session, do dead bugs instead (it won't count, but it won't break anything).</li><li>Only clean sets count. Five good roller days in a week (Mon to Sun) and you move up the next Monday.</li></ul>
+    </div>
+    <div class="card tip" id="shcard">
+     <h3>Look after your shoulders</h3>
+     <p><b>2-minute warm-up before every session:</b></p>
+     <ol class="tip"><li>Arm circles, small to big, 10 each way.</li><li>Wall slides, 8 slow reps.</li><li>Plank shoulder taps on knees, 10.</li></ol>
+     <p><b>Stop rule:</b> pain in the shoulder (not muscle burn in the abs) ends rollouts for the day. Do 3 × 10 dead bugs instead. It won't count as a good day, but it won't break anything either.</p>
+     <p><b>Cap:</b> 3 sets, slow. More isn't better.</p>
+    </div>
+    <div class="card" id="lw-abs"></div>
+    <div class="card" id="placecard">
+     <h3>Where do I start?</h3>
+     <p class="tip">If you've used a roller before, you may not need level 1. Answer honestly about clean reps now: slow, flat back, no shoulder pain.</p>
+     <form class="form" id="pform">
+      <label class="grow">On your knees, how far?<select id="p1" class="wide"><option value="0">Haven't tried lately</option><option value="1">About halfway</option><option value="2">Nearly flat</option></select></label>
+      <label class="grow">Clean slow reps in one go?<select id="p2" class="wide"><option value="0">0–5</option><option value="1">6–10</option><option value="2">More than 10</option></select></label>
+      <label class="grow">Shoulders during them?<select id="p3" class="wide"><option value="0">Fine</option><option value="1">Sore</option></select></label>
+      <button type="submit">Place me</button>
+     </form>
+     <p class="tip" id="pres"></p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- FAST -->
+ <section class="view" id="v-fast">
+  <div class="grid two">
+   <div class="stackgap">
+    <div class="card" id="fasttoday"><h2 id="ftodayh">Today</h2><div id="fticks"></div></div>
+    <div class="card">
+     <h2 id="fhead">Fast timer</h2>
+     <div class="ring" id="ring"></div>
+     <div id="fmiles"></div>
+     <div id="fbtns"></div>
+     <h3 style="margin-top:12px">What your body is doing</h3>
+     <ul class="list stages" id="stages"></ul>
+     <p class="note">Rough timings for a healthy adult; everyone differs.</p>
+    </div>
+    <div class="card" id="cravecard"><h3>Beat a craving</h3><div id="crave"></div></div>
+    <div class="card needfast" id="brkcard"><h3>Fast-day dinner</h3><div id="brk"></div></div>
+    <div class="card" id="comfycard"><h3>Lighter comfort snacks</h3><p class="tip">For evenings. Tap one to log it; picking one counts as a little win.</p><div class="foods" id="comfy"></div></div>
+    <div class="card" id="lw-fast"></div>
+    <div class="card needfast">
+     <h3>Fasts done</h3>
+     <div id="fladder"></div>
+     <ul class="list" id="fhist"></ul>
+    </div>
+   </div>
+   <div class="card tip">
+    <div id="fastplan"></div>
+    <h3 style="margin-top:12px">When the hunger hits</h3>
+    <ul class="tip"><li>Hunger comes in waves and usually passes in about 20 minutes. Have a big drink (water, tea or black coffee) and start the Beat a craving timer.</li><li>Most late snacks are comfort, not hunger: eating while you relax. Change the routine: herbal tea or brush your teeth when you've finished eating for the day, a planned treat before then, and the lighter snacks in the cupboard.</li><li class="needfast">On fast day it peaks late afternoon: put a walk or your workout there.</li><li>Plan a rescue snack: protein shake, Greek yoghurt or two boiled eggs. Eating it is a win, not a fail.</li><li class="needfast">Break the fast with protein and veg first (chicken and veg, or a jacket potato with tuna), not straight into carbs.</li></ul>
+    <p class="note">This isn't medical advice. If anything changes with your health or medication, check with your GP.</p>
+   </div>
+  </div>
+ </section>
+ <!-- SETTINGS -->
+ <section class="view" id="v-feedback">
+  <div class="card">
+   <h2>Tell us what's up</h2>
+   <p class="tip">Spotted a problem, got an idea, or something didn't make sense? It goes to the person who set Summit up for you.</p>
+   <form id="fbform" class="bf">
+    <div class="bmode" id="fbkinds"></div>
+    <label>Your words<textarea id="fbtext" rows="5" class="wide" style="font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg,#fff);color:inherit"></textarea></label>
+    <div class="form" style="margin-top:0"><button type="button" class="ghost" id="fbtidy">Tidy it up with Claude</button><button type="button" class="ghost" id="fbundo">Undo tidy</button></div>
+    <label>Add a screenshot (optional)<input type="file" id="fbfile" accept="image/*"></label>
+    <div id="fbshot"></div>
+    <div class="card sub" id="fbprev"></div>
+    <p class="note" id="fbmsg"></p>
+    <div class="form"><button>Send</button></div>
+   </form>
+  </div>
+  <div class="card" id="fbout" style="margin-top:12px"></div>
+ </section>
+ <section class="view" id="v-build">
+  <div class="card">
+   <h2>Build your plan</h2>
+   <p class="tip">Your summit, your days, your way of eating. Chat it through with Claude, or fill in a short form. You'll see the plan before anything changes.</p>
+   <div class="bmode" role="tablist"><button type="button" class="ghost" data-bmode="chat" id="bmchat">Chat with Claude</button><button type="button" class="ghost" data-bmode="form" id="bmform">Fill in a form</button></div>
+  </div>
+  <div class="card" id="bchat" style="margin-top:12px">
+   <div id="bmsgs" class="bmsgs" aria-live="polite"></div>
+   <form id="bsend" class="bsend"><textarea id="bin" rows="2" placeholder="Type your answer…" aria-label="Your answer"></textarea><button id="bgo">Send</button></form>
+   <p class="note" id="bnote"></p>
+   <div class="form"><button type="button" class="ghost" id="brestart">Start the chat again</button></div>
+  </div>
+  <div class="card" id="bformcard" style="margin-top:12px"><form id="bform"></form></div>
+  <div class="card" id="bplan" style="margin-top:12px"></div>
+  <p class="note" style="margin-top:12px">Summit is an assist app, not medical advice. If something hurts, or you have a health condition, check with your GP before changing how you eat or exercise.</p>
+ </section>
+ <section class="view" id="v-guide">
+  <div class="card gwel">
+   <h2>Welcome to Summit</h2>
+   <p class="tip">Your own goal, your own plan, on your own phone. Three short steps get you going. Tick them off as you go; you can come back to this page any time from Settings.</p>
+   <p class="note">Summit is an assist app, not medical advice. If something hurts, check with your GP.</p>
+  </div>
+  <div class="gsteps">
+   <details class="card gstep" id="g1" open>
+    <summary><span class="gnum">1</span><span class="gtt">Put Summit on your home screen</span><span class="gok" id="g1ok"></span></summary>
+    <p class="tip">It then opens like a normal app, full screen, and works without signal.</p>
+    <div id="ghome"></div>
+   </details>
+   <details class="card gstep" id="g2">
+    <summary><span class="gnum">2</span><span class="gtt">Connect Claude (optional)</span><span class="gok" id="g2ok"></span></summary>
+    <p class="tip">Claude is the AI that builds your plan with you, estimates food from a description or photo, and writes lighter takeaway recipes. Everything else in Summit works without it.</p>
+    <p class="tip"><b>What it costs:</b> you pay Claude's makers (Anthropic) directly with prepaid credit. As a rough guide, a food estimate is about 1p, a photo or a recipe a few pence, and building your plan well under 50p. $5 of credit lasts most people months.</p>
+    <ol class="tip gol">
+     <li><b>Make a Claude Console account.</b> Go to <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> and sign up. This is separate from the Claude chat app, even if you already use that.</li>
+     <li><b>Add credit.</b> In the Console, open <b>Settings → Billing</b> (<a href="https://platform.claude.com/settings/billing" target="_blank" rel="noopener">platform.claude.com/settings/billing</a>), tap <b>Buy credits</b> and buy a small amount, such as $5. Leave <b>auto-reload</b> off, so it can never take more than you put in. Credits can't be refunded and run out after a year.</li>
+     <li><b>Make a key.</b> Open <b>API keys</b> (<a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">platform.claude.com/keys/api-keys</a>), tap <b>Create key</b>, call it <i>Summit</i> and create it. Copy the key straight away: it starts <code>sk-ant-</code> and is shown only once.</li>
+     <li><b>Paste it here</b> and tap Test.</li>
+    </ol>
+    <div class="form"><label class="grow">Your Claude key<input id="gkey" class="wide" type="password" autocomplete="off" placeholder="sk-ant-…"></label><button id="gkeygo" type="button">Save and test</button></div>
+    <p class="note" id="gkeymsg"></p>
+    <p class="note">Your key stays on this phone only. It isn't synced, backed up or sent anywhere except to Claude. Treat it like a bank card: don't share it. If you ever think someone has it, delete it on the API keys page and make a new one.</p>
+   </details>
+   <details class="card gstep" id="g3">
+    <summary><span class="gnum">3</span><span class="gtt">Build your plan</span><span class="gok" id="g3ok"></span></summary>
+    <p class="tip">Summit asks about your goal (your summit), the days that suit you for moving, how you like to eat, and which parts of the app you want. Then it sets itself up around you.</p>
+    <div class="form"><a class="btn" href="#build" style="display:inline-grid;place-items:center;text-decoration:none" id="gbuildbtn">Build my plan</a></div>
+   </details>
+  </div>
+  <div class="form"><button id="gdone" type="button">Go to Today</button></div>
+ </section>
+ <section class="view" id="v-settings">
+  <div class="grid two">
+   <div class="card" id="linkcard">
+    <h2>Link your devices</h2>
+    <div id="linknew">
+     <h3>Link this device</h3>
+     <p class="tip">On a device that's already connected, open Settings and tap <b>Show a linking code</b>. Then type the 6 digits here.</p>
+     <form class="form" id="claimform"><input id="claimin" inputmode="numeric" maxlength="8" placeholder="123456" aria-label="6-digit linking code" autocomplete="off" style="font:700 28px 'Barlow Condensed';letter-spacing:.18em;width:7.5em"><button type="submit" id="claimgo">Link</button></form>
+     <p class="note" id="claimmsg"></p>
+    </div>
+    <div id="linkold">
+     <h3>Link another device</h3>
+     <p class="tip">Open the app on the new device, go to Settings, and type this code there. It works once, for 10 minutes.</p>
+     <div class="form"><button id="pairgo">Show a linking code</button></div>
+     <div id="paircode"></div>
+    </div>
+   </div>
+   <div class="card">
+    <h2>Settings</h2>
+    <div class="form" style="margin-top:0"><a class="btn ghost" href="#guide" style="display:inline-grid;place-items:center;text-decoration:none">Open the setup guide</a><a class="btn ghost" href="#build" style="display:inline-grid;place-items:center;text-decoration:none">Rebuild my plan</a><a class="btn ghost" href="#feedback" style="display:inline-grid;place-items:center;text-decoration:none">Report a problem or idea</a></div>
+    <h3>Claude</h3>
+    <p class="tip">For plan building, food estimates and recipes. Your key stays on this phone.</p>
+    <div class="form" style="margin-top:6px"><label class="grow">Claude key<input id="cfgkey" class="wide" type="password" autocomplete="off" placeholder="sk-ant-…"></label><button id="cfgkeygo" type="button">Save and test</button><button id="cfgkeydel" class="ghost" type="button">Remove</button></div>
+    <p class="note" id="cfgkeymsg"></p>
+    <h3 style="margin-top:14px">Sync helper</h3>
+    <p class="tip">Keeps a copy safe and links your devices. Leave blank for now.</p>
+    <label>Helper address<input id="cfgurl" class="wide" type="url" placeholder="https://summit-helper.yourname.workers.dev" autocomplete="off"></label>
+    <label style="margin-top:10px">App token<input id="cfgtok" class="wide" type="password" autocomplete="off"></label>
+    <label style="margin-top:10px">Main summit date<input id="cfgbday" type="date"></label>
+    <div class="form"><button id="cfgsave">Save and test</button><span class="note" id="cfgmsg"></span></div>
+   </div>
+   <div class="card">
+    <h3>Extras</h3>
+    <p class="tip">Switch on the parts you want. Everything else stays out of the way.</p>
+    <div id="extras"></div>
+    <h3 style="margin-top:14px">Tabs</h3>
+    <div id="tabsel"></div>
+   </div>
+   <div class="card">
+    <h3>Backup</h3>
+    <p class="tip">Sync already keeps a copy in your helper. A backup file is extra peace of mind: save one now and then.</p>
+    <div class="form"><button class="ghost" id="bkdown">Download a backup</button><label class="btn ghost" style="display:inline-grid;place-items:center;color:var(--blue);background:transparent">Restore from a file<input type="file" id="bkup" accept="application/json,.json" class="hide"></label></div>
+    <p class="note" id="bkmsg"></p>
+    <h3 style="margin-top:14px">Add to your home screen</h3>
+    <ul class="tip"><li><b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.</li><li><b>Android:</b> in Chrome, tap the ⋮ menu, then Add to Home screen or Install app.</li></ul>
+   </div>
+   <div class="card" id="fixabcard">
+    <h3>Fix my ab-roller level</h3>
+    <p class="tip">Only for putting things right, like a level that's wrong after a mix-up. Normally you move up on a Monday after 5 good roller days the week before.</p>
+    <p id="fixabnow"></p>
+    <div class="form"><button class="ghost" id="abup" type="button">Move up a level</button><button class="ghost" id="abdown" type="button">Back a level</button></div>
+    <p class="note">It changes straight away. This week's good days still count.</p>
+   </div>
+   <div class="card">
+    <h3>Look</h3>
+    <div class="seg" role="group" aria-label="Colour scheme" id="thmseg"><button data-thm="light" type="button">Light</button><button data-thm="dark" type="button">Dark</button><button data-thm="auto" type="button">Match phone</button></div>
+    <p class="note" style="margin-top:6px">Each device remembers its own choice.</p>
+    <h3 style="margin-top:14px">Colours</h3>
+    <div class="swatches" id="swatches"></div>
+    <div class="form" style="margin-top:8px"><label>Main colour<input type="color" id="colmain"></label><label>Ticks and highlights<input type="color" id="colacc"></label></div>
+    <h3 style="margin-top:14px">About this app</h3>
+    <p style="margin:4px 0 0">Version <b id="appver"></b></p>
+    <div class="form"><button id="updchk">Check for updates</button><span class="note" id="updmsg"></span></div>
+    <p class="note">Updating never touches your data: it stays on this phone and in your helper.</p>
+    <h3 style="margin-top:14px">What's new</h3>
+    <div class="chlog tip" id="chlog"></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<nav id="nav">
+ <a href="#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg>Today</a>
+ <a href="#food" data-v="food"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/></svg>Food</a>
+ <a href="#weight" data-v="weight"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9l3 3"/></svg>Weight</a>
+ <a href="#run" data-v="run"><svg viewBox="0 0 24 24"><path d="M4 18h4l3-6 3 3h6M14 6a2 2 0 1 0 0-.1"/></svg>Run</a>
+ <a href="#abs" data-v="abs"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="5"/><path d="M3 14h4M17 14h4"/></svg>Training</a>
+ <a href="#fast" data-v="fast"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>Fast</a>
+</nav>
+<div class="pop" id="pop"></div>
+<div id="tmr" class="hide" role="dialog" aria-modal="true" aria-labelledby="tmtitle"></div>
+
+<script>
+window.forceUpdate=async function(){try{if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.filter(function(x){return location.href.indexOf(x.scope)===0}).map(function(x){return x.unregister()}))}if(window.caches){const k=await caches.keys();await Promise.all(k.filter(function(x){return x.indexOf('summitf-')===0}).map(function(x){return caches.delete(x)}))}}catch(e){}location.replace(location.pathname+'?u='+Date.now()+location.hash)};
+window.showBanner=function(h){var b=document.getElementById('banner');if(b){b.innerHTML=h;b.classList.remove('hide')}};
+window.addEventListener('error',function(e){showBanner('Something went wrong: '+String(e.message||'unknown error').replace(/[<&]/g,'')+(e.filename?' ('+e.filename.split('/').pop().split('?')[0]+', line '+e.lineno+')':'')+'. <button type="button" onclick="forceUpdate()">Reload the app</button>')});
+</script>
+<script src="version.js?v=0.1.0"></script>
+<script src="menus.js?v=0.1.0"></script>
+<script src="recipes.js?v=0.1.0"></script>
+<script src="app.js?v=0.1.0"></script>
+</body>
+</html>
